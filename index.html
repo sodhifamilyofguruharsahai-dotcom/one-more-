@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will You Be My Valentine 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #ffd1dc, #ff6b81, #c9184a);
+      overflow: hidden;
+    }
+
+    /* grid background */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(255,255,255,0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.25) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.25;
+    }
+
+    /* floating hearts */
+    .hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-around;
+      font-size: 60px;
+      opacity: 0.4;
+      animation: float 6s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-25px); }
+    }
+
+    .card-border {
+      background: linear-gradient(135deg, #ff4d6d, #ff8fa3, #c9184a);
+      padding: 4px;
+      border-radius: 40px;
+      box-shadow: 0 0 80px rgba(255,0,90,0.6);
+      z-index: 2;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(16px);
+      border-radius: 36px;
+      padding: 50px;
+      width: 480px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 36px;
+      color: #e11d48;
+    }
+
+    .subtitle {
+      margin: 10px 0 40px;
+      color: #ec4899;
+      font-style: italic;
+    }
+
+    .buttons {
+      display: grid;
+      gap: 35px;
+      place-items: center;
+    }
+
+    .yes-btn {
+      background: linear-gradient(to right, #f43f5e, #ec4899);
+      color: white;
+      border: none;
+      padding: 20px 60px;
+      font-size: 18px;
+      border-radius: 999px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 12px 40px rgba(255,0,100,0.6);
+      transition: transform 0.3s;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .no-btn {
+      background: white;
+      border: 2px solid #fb7185;
+      color: #e11d48;
+      padding: 16px 50px;
+      font-size: 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      transition: all 0.3s;
+    }
+
+    .no-btn:hover {
+      background: #fff1f2;
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        width: 90vw;
+        padding: 35px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hearts">❤️ 💖 💕 💘 💞</div>
+
+  <div class="card-border">
+    <div class="card">
+      <h1>💖 Will you be my Valentine?</h1>
+      <p class="subtitle">
+        Every heartbeat says your name my Khushi not Khushi my Khushuuuuuuuu 💓
+      </p>
+
+      <div class="buttons">
+        <button id="yesBtn" class="yes-btn">Yes 💕</button>
+        <button id="noBtn" class="no-btn">No 😜</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let noCount = 0;
+
+    const romanticThings = [
+      "No 😜",
+      "I will give you chocolate 🍫",
+      "I will give you Kinder Joy 🥚",
+      "I will buy you ice cream 🍦",
+      "I will take you on a date 🌹",
+      "I will bring flowers 💐",
+      "I will write your name in my notes ❤️",
+      "I will listen to you all day 👂",
+      "I will give you my hoodie 🧥",
+      "I will watch your favorite movie 🎬",
+      "I will hold your hand 🤝",
+      "I will sing for you 🎵",
+      "I will make you smile 😊",
+      "I will stay with you always 💕",
+      "I will never ignore you 🫶",
+      "I will fight the world for you 🌍",
+      "I will be your best friend 🥰",
+      "I will respect you forever 🌸",
+      "I will choose you every time 💖",
+      "Last chance… dil se yes bolo 💘"
+    ];
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("click", () => {
+      const index = Math.min(noCount, romanticThings.length - 1);
+      console.log("NO clicked ➜", romanticThings[index]);
+
+      noBtn.textContent = romanticThings[index];
+
+      let scale = Math.min(1 + noCount * 0.12, 1.8);
+      yesBtn.style.transform = `scale(${scale})`;
+
+      if (noCount < romanticThings.length - 1) {
+        noCount++;
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      console.log("YES clicked ❤️ She said YES!");
+      alert("She said YES 💖💖💖");
+    });
+  </script>
+
+</body>
+</html>
